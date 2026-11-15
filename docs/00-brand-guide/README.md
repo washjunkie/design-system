@@ -112,6 +112,8 @@ brand this age.
 node ../../tokens/print.mjs                       # production colour report
 node ../../tokens/print.mjs '#2cbec5' '#00A5B5'   # ΔE2000 against a spot candidate
 node ../../tokens/color.mjs '#1d2022' '#fcfcfd'   # contrast ratio, with verdicts
+node ../../pdf/build.mjs                          # this brand guide → PDF
+node ../../pdf/build-media-kit.mjs                # investor / partner media kit → PDF
 ```
 
 **Which tool answers which question**, because getting this wrong wastes a run:

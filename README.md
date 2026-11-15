@@ -107,11 +107,13 @@ css/
 packages/react/      Typed React bindings. Behaviour and ARIA, never appearance.
 
 pdf/
-  build.mjs          The ten brand-guide chapters → one A4 document
-  fonts.mjs          Fetches and inlines the three faces as data URIs
-  print.css          Print overrides. Typeset in the system's own tokens.
-  verify.mjs         Fails if the built PDF is not the document we think it is
-  dist/              ── gitignored: `node pdf/build.mjs` regenerates it ──
+  build.mjs              The ten brand-guide chapters → one A4 document
+  build-media-kit.mjs    Investor / partner media kit → one A4 document
+  media-kit.css          Print stylesheet for the media kit
+  fonts.mjs              Fetches and inlines the three faces as data URIs
+  print.css              Print overrides for the brand guide
+  verify.mjs             Fails if the brand-guide PDF is not the document we think it is
+  dist/                  ── gitignored: regenerate with the build scripts ──
 
 showcase/
   index.html         The design system, live. Links the real CSS.
