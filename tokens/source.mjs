@@ -568,8 +568,8 @@ export const brand = {
   /** Never re-tinted, never overridden by a business accent. The mark is ours. */
   mark: BRAND_MARK,
   markInk: '#ffffff',
-  wordmarkRatio: 325.06 / 56.01,
-  markRatio: 100.78 / 49.9,
+  wordmarkRatio: 833.99 / 140.38,
+  markRatio: 975.23 / 483.75,
 };
 
 export { palette };

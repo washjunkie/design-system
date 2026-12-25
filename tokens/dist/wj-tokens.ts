@@ -4,8 +4,8 @@ export const tokens = {
   "brand": {
     "mark": "#2cbec5",
     "markInk": "#ffffff",
-    "wordmarkRatio": 5.8036064988394935,
-    "markRatio": 2.0196392785571144
+    "wordmarkRatio": 5.940946003704232,
+    "markRatio": 2.0159793281653746
   },
   "palette": {
     "light": {

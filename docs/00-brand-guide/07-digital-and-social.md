@@ -19,18 +19,18 @@ material switches itself off under `prefers-reduced-transparency`
 ## Profiles
 
 **The avatar is the mark, never the lock-up** — every avatar slot is square and
-cropped to a circle, and 5.804 : 1 does not fit in one
+cropped to a circle, and 5.941 : 1 does not fit in one
 ([Identity system](03-identity-system.md#favicon-and-app-icon)). That crop is
-looser than an app icon's mask. The mark's keep-clear box is 2.920H × 1.9H,
+looser than an app icon's mask. The mark's keep-clear box is 2.916H × 1.9H,
 diagonal **3.4834 × H**, so it fits the inscribed circle while H ≤ **0.287 ×
 the side**. Use **mark height = 0.25 × the avatar side, centred** — under that
 ceiling, with the clear-space box landing at 0.871 of the circle's diameter.
-Home-screen icons go to **0.34 × the side** ([Identity system](03-identity-system.md#favicon-and-app-icon)); avatars stay at 0.25 so the keep-clear box still clears the crop.
+Home-screen icons use the designer app icon ([Identity system](03-identity-system.md#favicon-and-app-icon)); avatars stay at 0.25 so the keep-clear box still clears the crop.
 
 Two ceilings, so they don't get confused: **0.287** is the clear-space box
 against the avatar's full inscribed circle; the home-screen icon's maskable
 check is ink radius ≤ **0.40 × the side**. Avatar 0.25 clears the crop;
-app-icon 0.34 is a separate construction.
+the designer app icon is a separate construction.
 
 **The field matters more than the mark**, because the disc sits directly on the
 platform's feed background with nothing of ours between (`tokens/color.mjs`):
@@ -181,15 +181,15 @@ open and verify. Every rule below follows from that.
 
 **Transactional.** Built, in `api/src/services/mail/templates.ts`; these
 constraints are learned, not theoretical. **The logo is a hosted PNG** served by
-the web app at `/wordmark.png`, rendered 34px tall by 197px wide from the
-artwork's own 325.06 : 56.01 ratio, because **Gmail strips inline SVG and data
+the web app at `/wordmark.png`, rendered 34px tall by 202px wide from the
+artwork's own 833.99 : 140.38 ratio, because **Gmail strips inline SVG and data
 URIs** and a remote raster is the only logo format that renders everywhere. Four
 live consequences: **`currentColor` is gone**, so one rendering must work on every
 background a client might paint; **the file is a deployment coupling**, so
 renaming or moving it breaks the logo in every email ever sent, including ones
 already in inboxes; **many clients block remote images**, which is why the alt
 text is styled to read as the brand rather than as a broken-image label; and **it
-is a 3.25× asset** — 640 × 110 for a 197 × 34 slot — which is correct, not waste.
+is a taller asset than the slot** — height 110 for a 202 × 34 slot — which is correct, not waste.
 
 **Dark mode: a logo relying on a white background disappears.** The template sets
 `<meta name="color-scheme" content="light only">`, a *request* several clients
@@ -217,24 +217,16 @@ marketing send must not be able to take password resets down with it.
 
 ## App store
 
-**Icon** — the safe-zone geometry is
-[Identity system](03-identity-system.md#favicon-and-app-icon) and is not
-re-derived here: mark height **0.34 × the icon side**, centred, covering iOS's
-superellipse, Android's 0.61 circle and PWA `maskable`'s 0.8 circle at once.
-Two live checks against what actually ships.
-
-`public/icon-512.png` is a **white mark on accent teal, full-bleed, square
-corners**, mark height **0.34 × the side**. The script that builds it
-(`tokens/icons.mjs`) measures the ink and refuses a radius past **0.40 × the
-side**; the current file sits at **0.28**. `icon-192.png` and `apple-icon.png`
-are the same construction. `manifest.ts` points `any` and `maskable` at the 512.
-The tab favicon is a separate, slightly larger optical size — see
+**Icon** — the construction is
 [Identity system](03-identity-system.md#favicon-and-app-icon).
 
-> **Method**, so this can be re-measured when the icons are rebuilt: threshold
-> the PNG on the white ink (red channel above 180) and take the maximum radius
-> of that ink from the centre. `node tokens/icons.mjs` already does it and
-> exits non-zero past 0.40 × the side.
+`public/icon-512.png` is the designer app icon: a **white mark on brand teal
+`#2cbec5`, full-bleed, square corners**, with the mark bleeding off the left
+edge. `icon-192.png`, `apple-icon.png` and `icon-1024.png` are the same
+construction. The 1024 raster is the App Store source and is copied to the
+customer app. `manifest.ts` points `any` and `maskable` at the 512. The tab
+favicon is the same artwork on a rounded square — see
+[Identity system](03-identity-system.md#favicon-and-app-icon).
 
 The manifest's `theme_color` is brand teal, making it a **field** the OS
 paints status-bar glyphs on, and white glyphs on it would be 2.26:1. Its relative

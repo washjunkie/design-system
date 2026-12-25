@@ -1,27 +1,29 @@
 /**
- * Platform icons, built from the splash mark.
+ * Platform icons, built from the designer app-icon artwork.
  *
  *     node tokens/icons.mjs
  *
- * Two constructions, one pairing. The field is accent teal `#007e84` and the
- * mark is white — the reversed default in
- * `docs/00-brand-guide/03-identity-system.md`, and the only field that still
- * reads on both a white tab strip and a black one (4.86:1 and 4.32:1). A white
- * mark on brand teal is 2.26:1 and is not used.
+ * Source is `assets/icons/source/app-icon.svg` — white mark on brand teal
+ * `#2cbec5`, full-bleed square. The mark bleeds off the left edge, matching
+ * the delivered app icon and the home-screen presentation.
  *
- *   · Tab favicon (`icon.svg`, `favicon.ico` at 16 / 32 / 48). The browser
- *     shows the whole square, so the mark is optically larger than the mask
- *     number: height 0.40 × the side, on a rounded square of radius 0.22 ×
- *     the side. 0.34 × 16px is under the droplet's floor.
+ * Dark appearance is `assets/icons/source/app-icon-dark.svg` — teal mark on
+ * ink `#1d2022`, the same left-bleed composition. iOS uses it when the home
+ * screen is in dark mode. The tab favicon switches to it under
+ * `prefers-color-scheme: dark`.
+ *
+ *   · Tab favicon (`icon.svg`, `favicon.ico` at 16 / 32 / 48). The same
+ *     artwork on a rounded square of radius 0.22 × the side, so the tile
+ *     sits cleanly in the browser chrome.
  *   · Home-screen and PWA icons (`apple-icon.png`, `icon-192.png`,
- *     `icon-512.png`). Mark height 0.34 × the side, full-bleed, square
- *     corners, no alpha. iOS rounds once; a second radius leaves a halo.
- *     The mark's ink stays inside the maskable 0.8 circle. The script
- *     measures that off the 512 raster and exits non-zero if it doesn't.
+ *     `icon-512.png`, `icon-1024.png`). Full-bleed, square corners, no alpha.
+ *     iOS applies its own mask. `icon-1024.png` is the App Store / Expo
+ *     source and is copied into the customer app.
+ *   · Android adaptive layers: teal background, white mark foreground, and
+ *     a monochrome silhouette. The square artwork is inset to the adaptive
+ *     safe area so the visible tile matches the home-screen icon.
  *
- * Rasters are Chrome at the target pixel size, the same renderer a tab will
- * use, with the mark's origin snapped to the pixel grid. They are not a
- * downscale of the 512.
+ * Rasters are Chrome at the target pixel size.
  *
  * Copies land in every surface's `src/app/` so Next's file convention emits
  * the `<link>` tags. A layout that also sets `metadata.icons` replaces those
@@ -31,21 +33,18 @@ import { spawn } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync, copyFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
 const PLATFORM = join(ROOT, '..');
-const MARK_SVG = join(ROOT, 'assets/wj-mark.svg');
+const SOURCE = join(ROOT, 'assets/icons/source/app-icon.svg');
+const SOURCE_DARK = join(ROOT, 'assets/icons/source/app-icon-dark.svg');
+const MARK = join(ROOT, 'assets/icons/source/app-icon-mark.svg');
 const OUT = join(ROOT, 'assets/icons');
-
-const MARK_W = 100.78;
-const MARK_H = 49.9;
-const FIELD = '#007e84';
-const MARK = '#ffffff';
-const FAVICON_RATIO = 0.40;
+const FIELD = '#2cbec5';
+const FIELD_DARK = '#1d2022';
 const FAVICON_RADIUS = 0.22;
-const APP_RATIO = 0.34;
 
 const CHROME = [
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
@@ -59,34 +58,6 @@ const CHROME = [
     return false;
   }
 });
-
-const paths = [...readFileSync(MARK_SVG, 'utf8').matchAll(/<path[^>]*\sd="([^"]+)"/g)].map((m) => m[1]);
-if (paths.length !== 5) {
-  console.error(`expected 5 mark paths, found ${paths.length}`);
-  process.exit(1);
-}
-
-/** @param {number} size @param {number} ratio @param {number} radiusRatio @param {boolean} snap */
-function iconSvg(size, ratio, radiusRatio, snap) {
-  const h = size * ratio;
-  const w = h * (MARK_W / MARK_H);
-  const scale = h / MARK_H;
-  let tx = (size - w) / 2;
-  let ty = (size - h) / 2;
-  if (snap) {
-    tx = Math.round(tx);
-    ty = Math.round(ty);
-  }
-  const rx = (radiusRatio * size).toFixed(3);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-  <title>Wash Junkie</title>
-  <rect width="${size}" height="${size}" rx="${rx}" fill="${FIELD}"/>
-  <g fill="${MARK}" transform="translate(${tx.toFixed(3)} ${ty.toFixed(3)}) scale(${scale.toFixed(6)})">
-    ${paths.map((d) => `<path d="${d}"/>`).join('\n    ')}
-  </g>
-</svg>
-`;
-}
 
 function ico(images) {
   const count = images.length;
@@ -130,9 +101,6 @@ if (!CHROME) {
   process.exit(1);
 }
 
-const faviconSvg = iconSvg(32, FAVICON_RATIO, FAVICON_RADIUS, false);
-const appSvg = iconSvg(512, APP_RATIO, 0, false);
-
 const slots = [
   { name: 'favicon-16.png', size: 16, kind: 'favicon' },
   { name: 'favicon-32.png', size: 32, kind: 'favicon' },
@@ -140,96 +108,94 @@ const slots = [
   { name: 'apple-icon.png', size: 180, kind: 'app' },
   { name: 'icon-192.png', size: 192, kind: 'app' },
   { name: 'icon-512.png', size: 512, kind: 'app' },
+  { name: 'icon-1024.png', size: 1024, kind: 'app' },
+  { name: 'android-foreground.png', size: 1024, kind: 'foreground' },
+  { name: 'android-monochrome.png', size: 1024, kind: 'foreground' },
+  { name: 'icon-dark-1024.png', size: 1024, kind: 'app-dark' },
+  { name: 'apple-icon-dark.png', size: 180, kind: 'app-dark' },
+  { name: 'icon-dark-192.png', size: 192, kind: 'app-dark' },
+  { name: 'icon-dark-512.png', size: 512, kind: 'app-dark' },
 ];
 
 const work = join(tmpdir(), 'wj-icons');
 rmSync(work, { recursive: true, force: true });
 mkdirSync(work, { recursive: true });
 
-let x = 0;
-const placed = slots.map((slot) => {
-  const svg =
-    slot.kind === 'favicon'
-      ? iconSvg(slot.size, FAVICON_RATIO, FAVICON_RADIUS, true)
-      : iconSvg(slot.size, APP_RATIO, 0, true);
-  const file = join(work, `${slot.size}.svg`);
-  writeFileSync(file, svg);
-  const at = { ...slot, x, file };
-  x += slot.size;
-  return at;
-});
+const sourceUrl = pathToFileURL(SOURCE).href;
+const darkUrl = pathToFileURL(SOURCE_DARK).href;
+const markUrl = pathToFileURL(MARK).href;
 
-const html = `<!doctype html><html><head><style>
-  html,body{margin:0;background:transparent;overflow:hidden}
-  img{position:absolute;top:0;display:block}
-</style></head><body>
-${placed.map((s) => `<img width="${s.size}" height="${s.size}" style="left:${s.x}px" src="${s.file}">`).join('\n')}
-</body></html>`;
-writeFileSync(join(work, 'sheet.html'), html);
-
-// A transparent page background keeps the squircle's corners transparent.
-// Chrome's screenshot of that page is RGBA.
-const sheet = join(work, 'sheet.png');
-await run(CHROME, [
-  '--headless',
-  '--disable-gpu',
-  '--hide-scrollbars',
-  '--force-device-scale-factor=1',
-  `--window-size=${x},${512}`,
-  `--screenshot=${sheet}`,
-  '--default-background-color=00000000',
-  `file://${join(work, 'sheet.html')}`,
-]);
+for (const slot of slots) {
+  const rounded = slot.kind === 'favicon';
+  const transparent = slot.kind === 'favicon' || slot.kind === 'foreground';
+  const dark = slot.kind === 'app-dark';
+  const field = dark ? FIELD_DARK : FIELD;
+  const src = slot.kind === 'foreground' ? markUrl : dark ? darkUrl : sourceUrl;
+  const radius = rounded ? `${(FAVICON_RADIUS * 100).toFixed(2)}%` : '0';
+  const inset = slot.kind === 'foreground' ? Math.round(slot.size * ((108 - 72) / 2 / 108)) : 0;
+  const art = slot.size - inset * 2;
+  const html = `<!doctype html><html><head><style>
+    html,body{margin:0;width:${slot.size}px;height:${slot.size}px;background:${transparent ? 'transparent' : field};overflow:hidden}
+    .tile{position:absolute;left:${inset}px;top:${inset}px;width:${art}px;height:${art}px;border-radius:${radius};overflow:hidden;background:${slot.kind === 'foreground' ? 'transparent' : field}}
+    img{display:block;width:${art}px;height:${art}px}
+  </style></head><body><div class="tile"><img src="${src}" width="${art}" height="${art}"></div></body></html>`;
+  const htmlPath = join(work, `${slot.name}.html`);
+  writeFileSync(htmlPath, html);
+  await run(CHROME, [
+    '--headless',
+    '--disable-gpu',
+    '--hide-scrollbars',
+    '--force-device-scale-factor=1',
+    `--window-size=${slot.size},${slot.size}`,
+    `--screenshot=${join(work, slot.name)}`,
+    '--default-background-color=00000000',
+    pathToFileURL(htmlPath).href,
+  ]);
+}
 
 const cropPy = `
 from PIL import Image
-import json, sys
-sheet = Image.open(sys.argv[1])
-if sheet.mode != 'RGBA':
-    raise SystemExit(f"expected an RGBA screenshot, got {sheet.mode}")
-slots = json.loads(sys.argv[2])
-out = sys.argv[3]
-FIELD = (0, 126, 132)
-report = []
+import json, sys, os
+work = sys.argv[1]
+out = sys.argv[2]
+slots = json.loads(sys.argv[3])
+FIELD = (44, 190, 197)
+FIELD_DARK = (29, 32, 34)
 for s in slots:
     size = s['size']
-    tile = sheet.crop((s['x'], 0, s['x'] + size, size))
-    # Near-zero alpha carries garbage RGB. Drop it.
+    tile = Image.open(os.path.join(work, s['name'])).convert('RGBA')
+    if tile.size != (size, size):
+        tile = tile.crop((0, 0, size, size))
+        if tile.size != (size, size):
+            raise SystemExit(f"{s['name']} is {tile.size}, expected {size}")
     px = tile.load()
-    farthest = 0
-    ink = 0
-    cx = cy = (size - 1) / 2
     for y in range(size):
         for x in range(size):
             r, g, b, a = px[x, y]
             if a < 8:
                 px[x, y] = (0, 0, 0, 0)
-                continue
-            if r > 180 and a > 128:
-                ink += 1
-                d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
-                if d > farthest:
-                    farthest = d
-    corners = [tile.getpixel(p) for p in ((0, 0), (size - 1, 0), (0, size - 1), (size - 1, size - 1))]
-    if s['kind'] == 'app':
-        # Full bleed and no alpha, so iOS does not composite a halo under its own mask.
+    if s['kind'] in ('app', 'app-dark'):
+        field = FIELD_DARK if s['kind'] == 'app-dark' else FIELD
+        corners = [tile.getpixel(p) for p in ((0, 0), (size - 1, 0), (0, size - 1), (size - 1, size - 1))]
         for c in corners:
-            if abs(c[0] - FIELD[0]) > 12 or abs(c[1] - FIELD[1]) > 12 or c[3] < 250:
+            if abs(c[0] - field[0]) > 18 or abs(c[1] - field[1]) > 18 or c[3] < 250:
                 raise SystemExit(f"{s['name']} corner is not opaque field: {corners}")
-        flat = Image.new('RGB', (size, size), FIELD)
+        flat = Image.new('RGB', (size, size), field)
         flat.paste(tile, mask=tile.getchannel('A'))
-        flat.save(f"{out}/{s['name']}", 'PNG')
-    else:
+        flat.save(os.path.join(out, s['name']), 'PNG')
+    elif s['kind'] == 'favicon':
+        corners = [tile.getpixel(p) for p in ((0, 0), (size - 1, 0), (0, size - 1), (size - 1, size - 1))]
         if any(c[3] > 40 for c in corners):
             raise SystemExit(f"{s['name']} rounded corner is opaque: {corners}")
-        tile.save(f"{out}/{s['name']}", 'PNG')
-    if s['name'] == 'icon-512.png':
-        report.append({'ink': ink, 'farthest': round(farthest, 2), 'overSide': round(farthest / size, 4)})
-print(json.dumps(report))
+        tile.save(os.path.join(out, s['name']), 'PNG')
+    else:
+        tile.save(os.path.join(work, s['name']), 'PNG')
+print('ok')
 `;
 writeFileSync(join(work, 'crop.py'), cropPy);
 
-const py = spawn('python3', [join(work, 'crop.py'), sheet, JSON.stringify(placed), work], {
+mkdirSync(OUT, { recursive: true });
+const py = spawn('python3', [join(work, 'crop.py'), work, OUT, JSON.stringify(slots)], {
   stdio: ['ignore', 'pipe', 'pipe'],
 });
 let pyOut = '';
@@ -245,22 +211,43 @@ if (pyCode !== 0) {
   console.error(pyErr || pyOut);
   process.exit(pyCode || 1);
 }
-const measured = JSON.parse(pyOut);
-const mask = measured[0];
-// maskable safe circle is diameter 0.8 × side, so radius 0.4 × side.
-if (mask.overSide >= 0.4) {
-  console.error(`mark reaches ${mask.overSide} of the side; maskable allows 0.4`);
-  process.exit(1);
-}
 
-mkdirSync(OUT, { recursive: true });
-writeFileSync(join(OUT, 'favicon.svg'), faviconSvg);
-writeFileSync(join(OUT, 'app-icon.svg'), appSvg);
+// Inline the designer artwork so the tab icon does not depend on a second file.
+// Dark mode swaps to the ink tile, teal mark.
+const sourceSvg = readFileSync(SOURCE, 'utf8');
+const darkSvg = readFileSync(SOURCE_DARK, 'utf8');
+const innerOf = (svg) =>
+  svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+const inner = innerOf(sourceSvg);
+const darkInner = innerOf(darkSvg)
+  .replaceAll('cls-', 'dk-')
+  .replaceAll('clippath', 'clippath-dark')
+  .replaceAll('clip-path', 'clip-path');
+writeFileSync(
+  join(OUT, 'favicon.svg'),
+  `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="32" height="32" viewBox="0 0 1004 1004">
+  <title>Wash Junkie</title>
+  <style>
+    .fav-dark { display: none; }
+    @media (prefers-color-scheme: dark) {
+      .fav-light { display: none; }
+      .fav-dark { display: inline; }
+    }
+  </style>
+  <defs><clipPath id="tile"><rect width="1004" height="1004" rx="220.88"/></clipPath></defs>
+  <g class="fav-light" clip-path="url(#tile)">
+${inner}
+  </g>
+  <g class="fav-dark" clip-path="url(#tile)">
+${darkInner}
+  </g>
+</svg>
+`,
+);
+writeFileSync(join(OUT, 'app-icon.svg'), sourceSvg);
+writeFileSync(join(OUT, 'app-icon-dark.svg'), darkSvg);
 
-const png = (name) => readFileSync(join(work, name));
-for (const slot of slots) {
-  writeFileSync(join(OUT, slot.name), png(slot.name));
-}
+const png = (name) => readFileSync(join(OUT, name));
 const icoBuf = ico([
   { size: 16, png: png('favicon-16.png') },
   { size: 32, png: png('favicon-32.png') },
@@ -277,6 +264,12 @@ for (const surface of surfaces) {
 }
 copyFileSync(join(OUT, 'icon-192.png'), join(PLATFORM, 'web/public/icon-192.png'));
 copyFileSync(join(OUT, 'icon-512.png'), join(PLATFORM, 'web/public/icon-512.png'));
+copyFileSync(join(OUT, 'icon-1024.png'), join(PLATFORM, 'app/assets/images/icon.png'));
+copyFileSync(join(OUT, 'icon-dark-1024.png'), join(PLATFORM, 'app/assets/images/icon-dark.png'));
+copyFileSync(join(OUT, 'icon-dark-192.png'), join(PLATFORM, 'web/public/icon-dark-192.png'));
+copyFileSync(join(OUT, 'icon-dark-512.png'), join(PLATFORM, 'web/public/icon-dark-512.png'));
+copyFileSync(join(work, 'android-foreground.png'), join(PLATFORM, 'app/assets/images/android-icon-foreground.png'));
+copyFileSync(join(work, 'android-monochrome.png'), join(PLATFORM, 'app/assets/images/android-icon-monochrome.png'));
+copyFileSync(join(OUT, 'favicon-48.png'), join(PLATFORM, 'app/assets/images/favicon.png'));
 
-console.log(`mask radius ${mask.overSide} × side (${mask.ink} white pixels)`);
-console.log(`wrote ${OUT} and copied into ${surfaces.join(', ')}`);
+console.log(`wrote ${OUT} and copied into ${surfaces.join(', ')} and the customer app`);

@@ -20,8 +20,8 @@ Artwork: [`assets/wj-wordmark.svg`](../../assets/wj-wordmark.svg) ·
 | | Lock-up | Mark |
 |---|---|---|
 | What it is | Splash mark + the `wash junkie` wordmark | The splash alone |
-| Ratio | **325.06 : 56.01** — width = 5.804 × height | **100.78 : 49.9** — width = 2.020 × height |
-| Construction | 14 filled paths | 5 filled paths |
+| Ratio | **833.99 : 140.38** — width = 5.941 × height | **975.23 : 483.75** — width = 2.016 × height |
+| Construction | 14 filled paths | 4 filled paths |
 | Role | The default | Favicons, tight headers, avatar slots, the collapsed nav rail |
 
 The wordmark is **drawn artwork**, set lowercase in a hand-made, rounded,
@@ -58,7 +58,7 @@ than a fixed distance, which would suffocate a 12px favicon and vanish at 96px.
 The figure is not arbitrary: it is the height of the splash mark's droplet, so
 the space around the artwork is set by a shape inside it
 ([`clearSpace()`](../../packages/react/src/logo.tsx)). The keep-clear box is
-therefore **6.704H × 1.9H** for the lock-up and **2.920H × 1.9H** for the mark.
+therefore **6.841H × 1.9H** for the lock-up and **2.916H × 1.9H** for the mark.
 
 For a signwriter: a lock-up 40mm tall is 232mm wide, carries 18mm of clear
 space, and needs a panel of at least 268 × 76mm with nothing else in it. Nothing
@@ -272,7 +272,7 @@ conformance requirement.
 | **Box the lock-up in a teal roundel to make a badge** | It manufactures the 2.26:1 field this document is spent avoiding |
 | **Re-space the wordmark away from the splash** | The internal spacing is part of the artwork. There is no spacing token because there is no gap to set |
 | **Put a second logo inside the clear-space box** | That box is the definition of the mark standing alone |
-| **Use the mark as an icon in an icon set** | Icons are stroke-based on a 24px grid ([Iconography](../08-iconography.md)); the mark is a filled gesture at 2.020 : 1 and will not sit on it |
+| **Use the mark as an icon in an icon set** | Icons are stroke-based on a 24px grid ([Iconography](../08-iconography.md)); the mark is a filled gesture at 2.016 : 1 and will not sit on it |
 | **Rotate the mark as a loading spinner** | The brand then means "waiting" — and the system has exactly one thing that overshoots, which is not this ([Motion](../07-motion.md)) |
 | **Use a screen minimum for a printed job** | 18px is a pixel-grid floor. A press fails by ink spread, a needle by stitch length |
 | **Send a raster to a cutter, engraver or embroiderer** | They need the vector. A traced raster gives a wobbling contour and hundreds of redundant nodes |
@@ -372,7 +372,7 @@ the divider and use white space alone. A broken hairline is worse than none.
 **Match optical size, not bounding box.** Two wordmarks match on **x-height**; a
 wordmark and a symbol match the symbol's **visual mass** against the wordmark's
 x-height; two symbols match on **mark height**. Bounding-box matching fails
-predictably: a circular badge at the same box height as the lock-up's 5.804 : 1
+predictably: a circular badge at the same box height as the lock-up's 5.941 : 1
 band carries far more area and dominates it, and so does any partner wordmark
 with descenders. Since no ratio works for every partner: set both to the same
 height, blur to about 6px or squint, compare mass, adjust the partner in 5% steps
@@ -392,7 +392,7 @@ until neither jumps forward, then record the ratio in the artwork file.
 ## Favicon and app icon
 
 **Always the mark, never the lock-up.** Every icon slot is square or round, and
-5.804 : 1 does not fit in one.
+5.941 : 1 does not fit in one.
 
 At 16px the mark is at its floor, not at a comfortable size. Ship **hand-tuned
 16, 32 and 48px rasters** alongside the SVG; do not let a browser downsample the
@@ -413,33 +413,18 @@ vector to get there. Two production notes:
 | **PWA `purpose: "maskable"`** | The same idea, looser | A centred circle of **0.8 × the side** |
 
 Those three mask figures are read off the platforms' own icon guidance, not
-measured here. **Re-check them when a platform revises its icon spec** — the
-0.30 rule below is only as current as the tightest of the three.
+measured here. **Re-check them when a platform revises its icon spec.**
 
-One number satisfies all three:
-
-> **Mark height = 0.34 × the icon side**, centred. At 2.020 : 1 that is 0.687 ×
-> the side wide. The leveled mark keeps its ink inside the maskable allowance
-> (radius **0.40 × the side**); `tokens/icons.mjs` exits non-zero if a redraw
-> does not.
-
-**Field choice matters more here than anywhere.** The instinctive app icon is a
-brand-teal square with a white mark, which is the 2.26:1 case at exactly the size
-where it gets one glance. Use an **ink mark on paper**, or a **white mark on ink
-or accent teal**.
-
-**What ships.** White mark on accent teal `#007e84` — the reversed default, and
-the only field that still reads when the tile sits on a white tab or a black one.
-Built by `node tokens/icons.mjs` from `assets/wj-mark.svg`, and copied into every
-surface's `src/app/`.
+**What ships.** The designer app icon: white mark on brand teal `#2cbec5`, with
+the mark bleeding off the left edge. Built by `node tokens/icons.mjs` from
+`assets/icons/source/app-icon.svg`, and copied into every surface's `src/app/`.
 
 | Asset | Construction |
 |---|---|
-| Tab — `favicon.svg`, and `favicon.ico` at 16 / 32 / 48 | Mark height **0.40 × the side**, rounded square of radius **0.22 × the side**. The browser shows the whole tile, and 0.34 × 16px is under the droplet's floor. The rasters are drawn at their own size, with the mark's origin on the pixel grid |
-| Home screen — `apple-icon.png` (180), `icon-192.png`, `icon-512.png` | Mark height **0.34 × the side**, full-bleed, square corners, no alpha. iOS rounds once. The mark's ink stays inside the maskable allowance of **0.40 × the side**, measured by the script, which exits non-zero if a redraw crosses it |
-
-The 0.40 figure is the tab only. Do not carry it onto a masked icon, and do not
-shrink the tab back to 0.34 to make the two files match.
+| Tab — `favicon.svg`, and `favicon.ico` at 16 / 32 / 48 | The same artwork on a rounded square of radius **0.22 × the side**. The rasters are drawn at their own size. The SVG switches to the dark tile — teal mark on ink `#1d2022` — under `prefers-color-scheme: dark` |
+| Home screen — `apple-icon.png` (180), `icon-192.png`, `icon-512.png`, `icon-1024.png` | Full-bleed, square corners, no alpha. iOS rounds once. The 1024 raster is the App Store and Expo source, copied to `app/assets/images/icon.png` |
+| Dark home screen — `icon-dark-1024.png`, `apple-icon-dark.png` | Teal mark on ink `#1d2022`, same left-bleed composition. Copied to `app/assets/images/icon-dark.png` and used as the iOS dark appearance icon |
+| Android adaptive | Teal background `#2cbec5`, white mark foreground, and a monochrome silhouette. The square artwork is inset to the adaptive safe area |
 
 ## The mark as a graphic device
 

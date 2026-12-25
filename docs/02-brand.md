@@ -15,10 +15,10 @@ Artwork: [`assets/`](../assets) · code:
 ## The marks
 
 **Lock-up** — the splash mark plus the `wash junkie` wordmark. The default.
-Ratio 325.06 : 56.01.
+Ratio 833.99 : 140.38.
 
 **Mark** — the splash alone. Favicons, tight headers, avatar-sized slots, the
-collapsed nav rail. Ratio 100.78 : 49.9.
+collapsed nav rail. Ratio 975.23 : 483.75.
 
 Both render with `fill: currentColor` rather than the teal baked into the source
 files. One asset therefore serves every context: brand teal on a white card,

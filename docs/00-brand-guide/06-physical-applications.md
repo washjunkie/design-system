@@ -49,16 +49,16 @@ the artwork or the distance changes:
 | | Stroke ratio | Height rule | 10m | 20m | 30m | 50m |
 |---|---|---|---|---|---|---|
 | **Lock-up** | 0.080 × H | **H = D / 64** | 155mm | 310mm | 470mm | 780mm |
-| — its width | — | 5.804 × H | 900mm | 1,800mm | 2,730mm | 4,530mm |
+| — its width | — | 5.941 × H | 920mm | 1,840mm | 2,790mm | 4,635mm |
 | **Mark** | 0.122 × H | **H = D / 98** | 100mm | 205mm | 305mm | 510mm |
 | **Set type** (Inter) | 0.15 × cap | **cap = D / 120** | 85mm | 165mm | 250mm | 415mm |
 
 Heights are the rule's own output rounded to the nearest 5mm; widths are then
-`5.804 × H` on the rounded height, so the two rows stay consistent. Re-run the
+`5.941 × H` on the rounded height, so the two rows stay consistent. Re-run the
 rule rather than interpolating the table.
 
 Read the width row, because it is where the argument ends: a lock-up legible at
-30m is **2.73m wide** — longer, on most panel vans, than the unbroken flat run
+30m is **2.79m wide** — longer, on most panel vans, than the unbroken flat run
 between the wheel arch and the shut-lines. Measure the actual vehicle before
 promising anyone a distance.
 
@@ -106,7 +106,7 @@ closed — see **A** above for a provider's.
 
 | Panel | Carries | Field and mark | Why |
 |---|---|---|---|
-| **Sides** | The primary identity — one lock-up, sized for 15–20m | Accent teal `#007e84` with a white lock-up (4.86:1), or a light body with an ink lock-up (15.98:1) and brand teal as a supporting band | The only panels long enough for a 5.804 : 1 lock-up. Brand teal is the field **only** with an ink mark |
+| **Sides** | The primary identity — one lock-up, sized for 15–20m | Accent teal `#007e84` with a white lock-up (4.86:1), or a light body with an ink lock-up (15.98:1) and brand teal as a supporting band | The only panels long enough for a 5.941 : 1 lock-up. Brand teal is the field **only** with an ink mark |
 | **Rear** | Contact — one phone number, one URL, the mark alone | Ink or white, the highest contrast available | The panel with the longest dwell time: the vehicle behind sits with it in traffic, square-on, at a following distance rather than a passing glance. It is the only panel a stranger gets to re-read |
 | **Cab doors** | As sides, plus our own contact | As sides | Seen at 2–5m at eye level — the panel a customer stands next to at the kerb. On a **provider's** van this panel carries **no platform mark**: it is the door an unmarked driver steps out of, which would make the same claim the driver's garment is refused for ([09](09-brand-representation.md#decided--option-a)). Staged on [09 #1a](09-brand-representation.md#open-decisions-and-to-specify) |
 | **Bonnet** | Mark alone, small — or nothing. **Never mirrored** | Ink on a light bonnet, white on a dark one | Steeply raked, so it foreshortens, and it takes the most UV and stone chips of any panel. Reversed bonnet lettering is an emergency-vehicle convention, not ours, and mirroring an asymmetric mark is [explicit misuse](03-identity-system.md#misuse) — the splash reads as water thrown in one direction |
@@ -304,8 +304,8 @@ ours to touch.
 | **Care label** | The garment's manufacturer | The garment's life | **Never ours.** Do not add to, cover, replace or re-sew a care label — it is the maker's statement about the garment, and altering it moves liability onto whoever altered it |
 
 This is where the mark hits its floor: **mark 4.5mm** applied in any medium and
-6mm on thermal. The mark's keep-clear box is `2.920H × 1.9H`
-([03](03-identity-system.md#clear-space-and-screen-minimums)) — the mark is 2.020
+6mm on thermal. The mark's keep-clear box is `2.916H × 1.9H`
+([03](03-identity-system.md#clear-space-and-screen-minimums)) — the mark is 2.016
 × as wide as it is tall and clear space adds `0.45H` on each of four sides — so a
 5mm mark claims **14.6 × 9.5mm** before anything else is on the tag. It is a
 landscape box, not a square, which is what catches people out on a tag that is

@@ -121,7 +121,7 @@ field](03-identity-system.md#which-mark-on-which-field).
 ### The floor is not the panel
 
 A floor is the mark's own height. What the object has to give up is the
-**keep-clear box** — `2.920H × 1.9H` for the mark and `6.704H × 1.9H` for the
+**keep-clear box** — `2.916H × 1.9H` for the mark and `6.841H × 1.9H` for the
 lock-up, each its own width ratio plus `0.45H` of clear space on four sides
 ([03](03-identity-system.md#clear-space-and-screen-minimums)).
 Multiply it out and the argument ends:
@@ -160,7 +160,7 @@ specific:
 |---|---|---|
 | **Branded pens** | Disposable | Also a curved barrel: every floor in this guide assumes a flat panel, and a pad print on a curve is neither flat nor measurable against one |
 | **Teal drinkware, white mark** | Failing pairing | 2.26:1, the case argued above. Ask the supplier for a body near `#007e84`; if the range does not hold one, the item is out |
-| **Keyring fobs** | Cannot hold the floor | Not the mark — the **box**. A 15mm fob laser-engraved carries a 7mm mark, at the 7mm laser floor, but its keep-clear box is `2.920 × 7` = **20mm wide on a 15mm object** |
+| **Keyring fobs** | Cannot hold the floor | Not the mark — the **box**. A 15mm fob laser-engraved carries a 7mm mark, at the 7mm laser floor, but its keep-clear box is `2.916 × 7` = **20mm wide on a 15mm object** |
 | **Umbrellas** | Earning test | A driver has **one free hand**. An object that occupies the other one cannot have a job in a pickup. And the driver is standing in the rain on the **provider's** behalf, not ours ([09](09-brand-representation.md#decided--option-a)) — so it is not our object to give |
 | **Customer t-shirts, caps, hoodies** | Earning test | A customer's relationship is with the provider. Dressing customers as us contradicts the endorsement principle in the most public medium available ([08](08-usage-and-legal.md#whose-brand-leads-one-principle-two-media)) |
 | **Branded hangers** | Earning test, and a factual error | A marked hanger on a finished garment says the platform finished the garment. **Wash Junkie does not wash anything** — the provider washes, and the liability follows the work |

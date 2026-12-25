@@ -187,15 +187,15 @@ becomes four thousand bags.
 
 | File | What it is | Notes |
 |---|---|---|
-| [`assets/wj-wordmark.svg`](../../assets/wj-wordmark.svg) | **The lock-up.** viewBox `325.06 × 56.01`, 14 filled paths | **The source.** Carries `fill:#2cbec5` in a `<style>` block — the file's default, not an instruction |
-| [`assets/wj-mark.svg`](../../assets/wj-mark.svg) | **The mark.** viewBox `100.78 × 49.9`, 5 filled paths | **The source** |
+| [`assets/wj-wordmark.svg`](../../assets/wj-wordmark.svg) | **The lock-up.** viewBox `833.99 × 140.38`, 14 filled paths | **The source.** Carries `fill:#2cbec5` in a `<style>` block — the file's default, not an instruction |
+| [`assets/wj-mark.svg`](../../assets/wj-mark.svg) | **The mark.** viewBox `975.23 × 483.75`, 4 filled paths | **The source.** Carries ink `#1d2022` in a `<style>` block — the file's default, not an instruction |
 | `web/public/logo.svg` | The lock-up | Byte-identical copy of `wj-wordmark.svg` today — and named `logo`, which is the ambiguity the naming rules below exist to stop |
 | `web/public/mark.svg` | The mark | Byte-identical copy of `wj-mark.svg` today |
-| `web/public/wordmark.png` | 640 × 110 raster of the lock-up | **Opaque white plate — zero transparent pixels.** Right for the email's white card, wrong on any dark surface. Consumed by `api/src/services/mail/templates.ts` |
-| `web/public/mark.png` | 512 × 253 raster of the mark | Also an opaque white plate. No consumer found in the codebase |
-| [`assets/icons/`](../../assets/icons/) | **The icon set.** `favicon.svg`, `favicon.ico` (16 / 32 / 48), `apple-icon.png`, `icon-192.png`, `icon-512.png`, plus `app-icon.svg` as the unmasked master | Built by `node tokens/icons.mjs`. White mark on `#007e84`. Tab mark is 0.40 × side on a rounded square; home-screen mark is 0.34 × side, square, no alpha. Copied into every surface's `src/app/`, and the two PWA sizes into `web/public/` |
+| `web/public/wordmark.png` | Raster of the lock-up, height 110, width following 833.99 : 140.38 | **Opaque white plate — zero transparent pixels.** Right for the email's white card, wrong on any dark surface. Consumed by `api/src/services/mail/templates.ts` |
+| `web/public/mark.png` | Raster of the mark, height 253, width following 975.23 : 483.75 | Also an opaque white plate. No consumer found in the codebase |
+| [`assets/icons/`](../../assets/icons/) | **The icon set.** `favicon.svg`, `favicon.ico` (16 / 32 / 48), `apple-icon.png`, `icon-192.png`, `icon-512.png`, `icon-1024.png`, plus `app-icon.svg` as the unmasked master, and the dark set `icon-dark-1024.png`, `apple-icon-dark.png`, `app-icon-dark.svg` | Built by `node tokens/icons.mjs` from the designer app icon. White mark on `#2cbec5`, mark bleeding off the left edge. The dark appearance is the teal mark on ink `#1d2022`. Tab icons sit on a rounded square and the SVG follows `prefers-color-scheme`; home-screen icons are square and full-bleed, with no alpha. Copied into every surface's `src/app/`, the PWA sizes into `web/public/`, the 1024 App Store source into `app/assets/images/icon.png`, and the dark 1024 into `app/assets/images/icon-dark.png` |
 | [`packages/react/src/logo.tsx`](../../packages/react/src/logo.tsx) + `logo-paths.ts` | The React bindings — `currentColor`, height-driven, no `width` prop | The screen source of truth ([Brand](../02-brand.md)) |
-| `web/src/components/wj/logo.tsx` | A second inline copy of the same paths | Two copies of drawn artwork in one repo will drift. Consolidation is an adoption task ([15](../15-adoption.md)) |
+| `web/src/components/wj/logo.tsx` | Re-exports the vendored kit marks | Paths come from `kit/logo-paths.ts`, generated from the source SVGs |
 
 ### What does not exist
 

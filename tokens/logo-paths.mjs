@@ -29,8 +29,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(root, 'packages/react/src/logo-paths.ts');
 
 const SOURCES = {
-  wordmark: { file: 'assets/wj-wordmark.svg', viewBox: '0 0 325.06 56.01' },
-  mark: { file: 'assets/wj-mark.svg', viewBox: '0 0 100.78 49.9' },
+  wordmark: { file: 'assets/wj-wordmark.svg', viewBox: '0 0 833.99 140.38', width: 833.99, height: 140.38 },
+  mark: { file: 'assets/wj-mark.svg', viewBox: '0 0 975.23 483.75', width: 975.23, height: 483.75 },
 };
 
 /** Every `d` attribute, in document order. */
@@ -110,8 +110,8 @@ ${block(parsed.mark.paths)}
 
 export const WORDMARK_VIEWBOX = '${SOURCES.wordmark.viewBox}';
 export const MARK_VIEWBOX = '${SOURCES.mark.viewBox}';
-export const WORDMARK_RATIO = 325.06 / 56.01;
-export const MARK_RATIO = 100.78 / 49.9;
+export const WORDMARK_RATIO = ${SOURCES.wordmark.width} / ${SOURCES.wordmark.height};
+export const MARK_RATIO = ${SOURCES.mark.width} / ${SOURCES.mark.height};
 `;
 
   return { body, parsed };

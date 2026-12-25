@@ -197,11 +197,11 @@
     <div class="demo" style="display:flex;gap:var(--wj-space-12);flex-wrap:wrap;align-items:center">
       <div>
         <div class="clearbox" id="cs-lockup" style="--_cs:18px"></div>
-        <p class="dimline" style="margin-top:8px">Lock-up · keep-clear box 6.704H × 1.9H</p>
+        <p class="dimline" style="margin-top:8px">Lock-up · keep-clear box 6.841H × 1.9H</p>
       </div>
       <div>
         <div class="clearbox" id="cs-mark" style="--_cs:18px"></div>
-        <p class="dimline" style="margin-top:8px">Mark · keep-clear box 2.920H × 1.9H</p>
+        <p class="dimline" style="margin-top:8px">Mark · keep-clear box 2.916H × 1.9H</p>
       </div>
     </div>
 
@@ -214,8 +214,8 @@
     <div class="scroller"><table class="wj-table" style="background:var(--wj-surface-raised);border:1px solid var(--wj-border-subtle);border-radius:var(--wj-radius-lg)">
       <thead><tr><th>Artwork</th><th>Ratio</th><th>Thinnest sustained stroke</th><th>Tightest true separation</th></tr></thead>
       <tbody>
-        <tr><td>Lock-up</td><td class="wj-mono">325.06 : 56.01 → 5.804 × H</td><td class="wj-mono">0.080 × height</td><td class="wj-mono">0.045 × height</td></tr>
-        <tr><td>Mark</td><td class="wj-mono">100.78 : 49.9 → 2.020 × H</td><td class="wj-mono">0.122 × height</td><td class="wj-mono">0.037 × height</td></tr>
+        <tr><td>Lock-up</td><td class="wj-mono">833.99 : 140.38 → 5.941 × H</td><td class="wj-mono">0.080 × height</td><td class="wj-mono">0.045 × height</td></tr>
+        <tr><td>Mark</td><td class="wj-mono">975.23 : 483.75 → 2.016 × H</td><td class="wj-mono">0.122 × height</td><td class="wj-mono">0.037 × height</td></tr>
       </tbody>
     </table></div>
     <p class="note" style="margin-top:var(--wj-space-5)">
@@ -259,8 +259,8 @@
   <section id="icons">
     <h2>App icon &amp; favicon — one number for three masks</h2>
     <p class="lede">
-      Always the mark, never the lock-up: every icon slot is square or round, and 5.804 : 1 does not fit in one.
-      <strong>Mark height = 0.25 × the icon side, centred.</strong> At 2.020 : 1 that is 0.505 × the side wide and
+      Always the mark, never the lock-up: every icon slot is square or round, and 5.941 : 1 does not fit in one.
+      <strong>Mark height = 0.25 × the icon side, centred.</strong> At 2.016 : 1 that is 0.504 × the side wide and
       0.564 across the diagonal — clearing Android's 0.61 guaranteed circle. The geometric ceiling is 0.27.
     </p>
     <div class="cols" id="masks"></div>
@@ -291,7 +291,7 @@
       <thead><tr><th>Artwork</th><th>Height rule</th><th data-align="end">10m</th><th data-align="end">20m</th><th data-align="end">30m</th><th data-align="end">50m</th></tr></thead>
       <tbody>
         <tr><td>Lock-up</td><td class="wj-mono">H = D / 64</td><td data-numeric="true">155mm</td><td data-numeric="true">310mm</td><td data-numeric="true">470mm</td><td data-numeric="true">780mm</td></tr>
-        <tr><td class="wj-muted">— its width</td><td class="wj-mono">5.804 × H</td><td data-numeric="true">870mm</td><td data-numeric="true">1,770mm</td><td data-numeric="true"><strong>2,640mm</strong></td><td data-numeric="true">4,410mm</td></tr>
+        <tr><td class="wj-muted">— its width</td><td class="wj-mono">5.941 × H</td><td data-numeric="true">920mm</td><td data-numeric="true">1,840mm</td><td data-numeric="true"><strong>2,790mm</strong></td><td data-numeric="true">4,635mm</td></tr>
         <tr><td>Mark</td><td class="wj-mono">H = D / 98</td><td data-numeric="true">100mm</td><td data-numeric="true">205mm</td><td data-numeric="true">305mm</td><td data-numeric="true">510mm</td></tr>
         <tr><td>Set type (Inter)</td><td class="wj-mono">cap = D / 120</td><td data-numeric="true">85mm</td><td data-numeric="true">165mm</td><td data-numeric="true">250mm</td><td data-numeric="true">415mm</td></tr>
       </tbody>
@@ -678,9 +678,9 @@ document.querySelectorAll('[data-theme-set]').forEach((b) => b.addEventListener(
 }));
 
 /* -- brand artwork, currentColor so one asset serves every field -- */
-const MARK_VB = '0 0 100.78 49.9';
-const MARK_D = ["M17.62,13.67a3.24,3.24,0,0,1-1.24.11,13.74,13.74,0,0,1-3.71-.63A28,28,0,0,1,3.25,8.69,10.36,10.36,0,0,1,.69,6,4,4,0,0,1,1.22.88,3.14,3.14,0,0,1,4.39.16a17.63,17.63,0,0,1,7.1,4.17,28.94,28.94,0,0,1,6,6.87,6.12,6.12,0,0,1,.66,1.42c.18.62,0,.86-.57,1.05","M17.5,21.08a13.24,13.24,0,0,1-7.12,2,8.12,8.12,0,0,1-2.3-.25,3.39,3.39,0,0,1-2.54-4.07A3.6,3.6,0,0,1,6,17.71a4.15,4.15,0,0,1,2.86-1.5,11.18,11.18,0,0,1,6.64,1,7.36,7.36,0,0,1,2.29,1.53,1.35,1.35,0,0,1-.27,2.37","M100.63,12.17A32,32,0,0,1,99.25,18a52.06,52.06,0,0,1-3.08,7.46,75.22,75.22,0,0,1-3.91,6.8c-.53.81-1,1.61-1.62,2.39a55.75,55.75,0,0,1-8.15,9.08,10.67,10.67,0,0,0-1.89,1.25A8.65,8.65,0,0,1,74,46.2a9.06,9.06,0,0,1-5.14-3.12c-.6-.75-1.17-1.53-1.7-2.33-.94-1.49-1.72-3.1-2.63-4.62a7.15,7.15,0,0,0-1.74-2.2,3,3,0,0,0-4.24,0l-.17.19a9.19,9.19,0,0,0-1.74,2.36c-.77,1.48-1.54,3-2.24,4.46a25.31,25.31,0,0,1-3.2,5.27,9.5,9.5,0,0,1-3.53,2.91,6.42,6.42,0,0,1-6.92-.57,24.49,24.49,0,0,1-4.07-3.81l-.19-.27c-1.82-2.23-3.64-4.45-5.25-6.84Q27.64,32.35,24,27.06l-.11-.15-.14-.21-.69-1-.1-.15c-1-1.69-2.24-4.38-1-6.09,1.87-2.63,7.28-2.26,10.75-.85l.33.14c.61.31,1.22.58,1.86.84a15,15,0,0,0,7.76.94,4.36,4.36,0,0,0,2.66-1.33,3.11,3.11,0,0,0,.93-.67,13.36,13.36,0,0,0,2.83-4.33,44.41,44.41,0,0,1,3.06-5.79,8.72,8.72,0,0,1,5.51-3.93,5.65,5.65,0,0,1,5.2.92,8.57,8.57,0,0,1,1.8,2,43,43,0,0,1,2.81,5A26.8,26.8,0,0,0,69,15.19,20.91,20.91,0,0,0,70.62,18a9.33,9.33,0,0,0,1.69,1.75A3.44,3.44,0,0,0,76.2,20a8.87,8.87,0,0,0,2.28-2.08C80.39,15.55,82,13,83.7,10.52a32.94,32.94,0,0,1,5.07-6.15,9.12,9.12,0,0,1,3.23-2,5.31,5.31,0,0,1,3.22-.27c.73.18,1.35.51,2,.73a7.27,7.27,0,0,1,2.48,2.6,11,11,0,0,1,.89,6.78","M18.79,21c.16.11.32.22.48.35a1.85,1.85,0,0,1-.48-.35","M23.92,26.91c-.15-.22-.47-.66-.83-1.25l.83,1.25"];
-const mark = (h, unit = 'px') => `<svg height="${h}${unit}" width="${(h * 100.78 / 49.9).toFixed(2)}${unit}" viewBox="${MARK_VB}" fill="currentColor" aria-hidden="true">${MARK_D.map((d) => `<path d="${d}"/>`).join('')}</svg>`;
+const MARK_VB = '0 0 975.23 483.75';
+const MARK_D = ["M170.11,143.07c4.36.42,8.72.1,12.88-1.14h-.42c5.92-1.97,7.79-4.47,5.92-10.9-1.66-5.19-4.05-10.18-6.85-14.75-16.93-26.9-37.91-50.99-62.31-71.35C98.55,24.89,73.21,10.04,45.59,1.62c-11.53-3.74-24.09-.93-32.92,7.48C-1.87,23.12-4.16,45.66,7.16,62.38c7.06,10.8,16.1,20.25,26.59,27.83,29.39,21.5,62.62,37.18,97.83,46.32,12.46,3.95,25.44,6.13,38.53,6.54Z", "M184.54,194.58c-6.85-6.75-14.95-12.15-23.78-15.89-21.39-10.39-45.38-14.02-68.96-10.39-11.53.93-22.33,6.54-29.7,15.58-6.13,9.66-7.17,21.6-2.8,32.19,4.26,10.59,13.5,18.38,24.61,20.98,7.79,1.97,15.89,2.91,23.89,2.6,26.17.31,51.82-6.96,73.94-20.77v.31c4.88-1.97,8.2-6.33,8.83-11.53.62-5.09-1.77-10.18-6.02-13.09Z", "M965.4,70.58c-5.5-10.18-13.29-18.8-22.64-25.03-6.02-2.18-11.63-5.4-18.28-7.06-9.87-2.39-20.15-1.45-29.49,2.6-11.01,4.15-20.98,10.8-29.49,19.32-17.65,17.76-33.23,37.7-46.32,59.4-15.68,23.99-30.22,48.6-47.67,71.14-5.82,8-12.88,14.75-20.87,20.15-11.11,7.17-25.24,6.33-35.52-2.08-5.92-4.88-11.11-10.59-15.47-16.93-5.71-8.62-10.7-17.65-14.95-27.21-5.19-8.62-9.76-17.65-13.81-26.9-7.58-16.72-16.2-32.82-25.75-48.29-4.47-7.27-10.07-13.81-16.41-19.32-13.5-11.11-31.26-14.44-47.56-8.93-20.87,4.98-39.05,18.69-50.37,37.91-10.59,17.97-19.94,36.66-27.94,55.98-6.02,15.58-14.75,29.81-25.86,41.85-2.39,2.7-5.3,4.88-8.52,6.44-6.44,7.17-14.95,11.74-24.3,12.88-23.99,3.63-48.39.52-70.93-9.14-5.82-2.49-11.42-5.09-16.93-8.1l-3.01-1.35c-31.78-13.6-81.21-17.14-98.24,8.2-11.32,16.51,0,42.48,9.14,57.64.21.42.52.83.83,1.25l6.33,8.2,1.25,1.66,1.04,1.25c22.12,26.38,44.03,52.13,65.95,79.97,14.64,20.98,31.26,42.89,47.98,66.36l1.66,2.8c11.01,14.95,23.57,28.87,37.28,41.12,18.17,16.93,42.89,22.02,63.14,12.98,12.77-4.98,23.89-13.29,32.3-24.3,11.63-14.33,21.5-30.22,29.29-47.36,6.33-13.09,13.4-26.59,20.46-39.77,4.15-7.89,9.45-14.95,15.89-21.08,4.88-5.82,12.05-9.14,19.73-9.04,7.58,0,15.06,3.53,20.56,9.66,6.54,6.54,11.94,14.33,15.89,23.05,8.31,15.89,15.47,32.71,24.09,48.5,4.78,8.41,9.97,16.62,15.47,24.51,11.94,16.82,28.56,29.39,47.04,35.72,20.87,7.17,42.23,4.98,60.52-4.55,7.71-4.02,10.07-5.6,17.16-10.72,27.83-23.57,52.76-54.11,74.56-91.49,5.61-9.14,9.97-18.69,14.75-28.45,12.98-26.48,24.92-53.28,35.72-79.45,11.11-24.2,20.56-48.29,28.14-73.01,5.82-18.17,10.07-36.87,12.67-55.87l-.42.42c3.95-22.22,1.14-45.18-8.1-65.53Z", "M230.34,224.49c-1.45-1.25-2.91-2.28-4.36-3.43,1.25,1.45,2.7,2.6,4.36,3.43Z"];
+const mark = (h, unit = 'px') => `<svg height="${h}${unit}" width="${(h * 975.23 / 483.75).toFixed(2)}${unit}" viewBox="${MARK_VB}" fill="currentColor" aria-hidden="true">${MARK_D.map((d) => `<path d="${d}"/>`).join('')}</svg>`;
 const word = (h, unit = 'px') => `<img src="../assets/wj-wordmark.svg" alt="Wash Junkie" style="height:${h}${unit};display:block">`;
 
 $('#brandmark').innerHTML = mark(18);
@@ -921,7 +921,7 @@ $('#merch-ok1').innerHTML = mark(22);
 $('#merch-ok2').innerHTML = mark(22);
 
 /* Keep-clear box = artwork + 0.45 x H each side.
-   Mark 2.020:1 -> (2.020 + 0.9)H wide, 1.9H tall. Lock-up 5.804:1 -> 6.704H x 1.9H.
+   Mark 2.016:1 -> (2.016 + 0.9)H wide, 1.9H tall. Lock-up 5.941:1 -> 6.841H x 1.9H.
    Derived here rather than transcribed, so the page cannot disagree with chapter 10. */
 const boxFor = (H, ratio) => [Math.round((ratio + 0.9) * H), Math.round(1.9 * H)];
 const PANEL = [
@@ -932,7 +932,7 @@ const PANEL = [
   ['Offset / digital print', 4.5, 5],
 ];
 $('#panel-rows').innerHTML = PANEL.map(([p, mH, lH]) => {
-  const [mw, mh] = boxFor(mH, 2.020), [lw, lh] = boxFor(lH, 5.804);
+  const [mw, mh] = boxFor(mH, 2.016), [lw, lh] = boxFor(lH, 5.941);
   return `<tr><td>${p}</td>
     <td data-numeric="true">${mw} × ${mh}mm <span class="wj-caption">(mark ${mH}mm)</span></td>
     <td data-numeric="true">${lw} × ${lh}mm <span class="wj-caption">(lock-up ${lH}mm)</span></td></tr>`;
@@ -940,7 +940,7 @@ $('#panel-rows').innerHTML = PANEL.map(([p, mH, lH]) => {
 
 $('#panel-vis').innerHTML = `<div style="display:flex;gap:var(--wj-space-9);align-items:flex-end;flex-wrap:wrap">` +
   PANEL.slice(0, 3).map(([p, mH]) => {
-    const [w, h] = boxFor(mH, 2.020);
+    const [w, h] = boxFor(mH, 2.016);
     return `<figure style="margin:0;text-align:center">
       <div style="width:${w}mm;height:${h}mm;outline:1px dashed var(--wj-accent-border);background:var(--wj-accent-subtle);display:grid;place-items:center;color:var(--wj-fg-default)">${mark(mH, 'mm')}</div>
       <figcaption class="wj-caption" style="margin-top:6px">${w} × ${h}mm<br><span style="color:var(--wj-fg-subtle)">${p}</span></figcaption>
